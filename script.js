@@ -8,7 +8,7 @@ const participants = [
   ['Paula', [22]],
   ['Kesia', [20, 21, 34, 46, 49]],
   ['Lorena', [16]],
-  ['Sergio Pai', [25]],
+  ['Antonio Sergio Oliveira', [25]],
   ['Quesia da 8', [13]],
   ['Tia Maria', [24]],
   ['Sabrina', [47]],
