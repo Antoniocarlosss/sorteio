@@ -11,7 +11,12 @@
 main{width:min(1100px,calc(100% - 28px));margin:0 auto 24px;border:1px solid #a87532;border-radius:25px;overflow:hidden;background:radial-gradient(ellipse at 35% 27%,#175d43,var(--dark) 64%);color:var(--cream);box-shadow:0 16px 50px #37270d40}.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:13px 22px;background:#041d16aa;border-bottom:1px solid #d8ad5659}.bar .eyebrow{color:#f9dc9a}.bar .eyebrow:before{content:'◆';margin-right:9px;color:#edbc63}.tools{display:flex;gap:7px;flex-wrap:wrap}.ghost{border:1px solid #bd985d78;border-radius:8px;background:#0b3126;color:#ffebc4;padding:9px 12px;font-size:11px;font-weight:750;letter-spacing:.04em}.stage{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:clamp(18px,5vw,62px);padding:28px clamp(14px,5vw,65px) 22px}.wheelbox{position:relative;width:min(100%,480px);margin:auto;aspect-ratio:1;filter:drop-shadow(0 18px 13px #0009)}#wheel{width:100%;height:100%;display:block}.pointer{position:absolute;top:-3%;left:50%;width:10%;transform:translateX(-50%);filter:drop-shadow(0 4px 3px #211302aa)}.count{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:bold clamp(52px,11vw,135px) Georgia;color:#fff2bb;background:#042418a8;border-radius:50%;text-shadow:0 0 30px #ffd36c}.count[hidden]{display:none}.count.pop{animation:pop .55s both}@keyframes pop{from{opacity:.25;scale:1.12}to{opacity:1;scale:1}}
 .prize{background:#fff3de;color:var(--green);border:1px solid #edc16a;border-radius:16px;overflow:hidden;box-shadow:0 10px 34px #0005}.prize img{display:block;width:100%;aspect-ratio:1.65;object-fit:cover}.prize div{padding:13px 16px}.prize .eyebrow{color:#80551c}.prize h2{font:bold clamp(20px,3vw,30px) Georgia;margin:5px 0 0}.setup{margin-top:14px}.actions{display:flex;gap:7px;flex-wrap:wrap}.primary{flex:1;border:1px solid #ffebac;border-radius:9px;background:linear-gradient(175deg,#fff2ba,#e0ad50 65%,#be842c);color:#292007;padding:12px 14px;font-weight:900;letter-spacing:.07em;box-shadow:0 4px 0 #80561f}.primary:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #80561f}.board{margin:0 clamp(14px,5vw,65px) 25px;padding:15px;border-radius:15px;border:1px solid #b48a4b7f;background:#031b14c9}.boardhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}.boardhead h2{font:bold 17px Georgia;margin:0}.boardhead span{font-size:11px;color:#f9d793;text-align:right}.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}.cell{display:grid;place-items:center;min-height:30px;border:1px solid #b38b4e88;border-radius:5px;background:linear-gradient(#164734,#0b2e24);font-weight:800;font-variant-numeric:tabular-nums;font-size:clamp(11px,2vw,17px);color:#f9eacb}.cell.active{background:linear-gradient(#fff2b4,#dba84c);color:#201605;border-color:#ffeab6;box-shadow:0 0 13px #ffcb55a0;animation:pulse .25s ease-out}.cell.win{box-shadow:0 0 20px #ffe49f;animation:pulse .8s ease-in-out infinite alternate}@keyframes pulse{from{scale:.93}to{scale:1}}footer{text-align:center;color:#6f5228;font-size:10px;letter-spacing:.15em;padding:0 10px 19px}
 dialog{max-width:none;max-height:none;width:100%;height:100%;margin:0;padding:16px;border:0;background:transparent;color:#fff2c4;overflow:auto}dialog[open]{display:grid;place-items:center}dialog::backdrop{background:#010f0be9;animation:fade .75s both}@keyframes fade{from{opacity:0}to{opacity:1}}#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.reveal{position:relative;text-align:center;perspective:650px;padding:20px}.reveal h2{font:800 clamp(14px,3vw,28px) system-ui;letter-spacing:.12em;margin:0;color:#ffe4a3}.reveal p{margin:14px 0 0;color:#fff6db}.winner{display:block;font:bold clamp(110px,30vw,285px)/.95 Georgia;background:linear-gradient(#fff9d4 15%,#e8b757 37%,#fff2a8 49%,#b37622 69%,#ffde8c 88%);background-clip:text;color:transparent;filter:drop-shadow(0 8px 1px #714411) drop-shadow(0 0 35px #ffc85869);animation:arrive .95s cubic-bezier(.12,.72,.2,1) both;margin:8px 0 24px}@keyframes arrive{from{transform:translateZ(-460px) rotateX(-28deg);opacity:0}to{transform:translateZ(0) rotateX(0);opacity:1}}.revealing main,.revealing header{filter:brightness(.43);transition:filter .8s}
-@media(max-width:650px){.stage{grid-template-columns:1fr;gap:16px}.wheelbox{width:min(100%,400px)}.prize{display:grid;grid-template-columns:1fr 1fr;align-items:center}.bar{padding:10px 13px}.board{padding:9px}.grid{gap:3px}.cell{min-height:27px}}@media(prefers-reduced-motion:reduce){*,*::backdrop{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.reveal{width:min(100%,760px);padding:clamp(8px,3vw,20px)}
+.reveal .winner{font-size:clamp(70px,min(30vw,37svh),285px);margin-bottom:16px}
+.winner-name{display:block;margin:6px 0 0;color:#ffe4a3;font:bold clamp(23px,6vw,58px)/1.08 Georgia,serif;text-transform:uppercase;overflow-wrap:anywhere;animation:name-arrive .7s ease-out .25s backwards}
+.reveal .congratulations{margin:16px 0;color:#ffe4a3;font-weight:800;letter-spacing:.1em}
+@keyframes name-arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.stage{grid-template-columns:1fr;gap:16px}.wheelbox{width:min(100%,400px)}.prize{display:grid;grid-template-columns:1fr 1fr;align-items:center}.bar{padding:10px 13px}.board{padding:9px}.grid{gap:3px}.cell{min-height:27px}}@media(prefers-reduced-motion:reduce){*,*::backdrop{animation-duration:.01ms!important;transition-duration:.01ms!important}.winner-name{animation-delay:0s}}
 .official{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:12px 13px;border:1px solid #bd985d65;border-radius:9px;background:#031b1480;color:#ffe1a2}.official p{margin:0;font-size:12px;color:#f6e9d0}@media(max-width:650px){
   header{padding:13px 10px 14px}header svg{width:50px;height:30px}
   header h1{font-size:clamp(26px,8vw,48px);margin:5px 0 8px}
@@ -34,7 +39,7 @@ dialog{max-width:none;max-height:none;width:100%;height:100%;margin:0;padding:16
   .cell{min-height:30px;font-size:clamp(10px,3.3vw,16px)}
   #close{min-height:48px;min-width:112px}
 }</style>
-<script defer src="script.js?v=resultado-2"></script>
+<script defer src="script.js?v=resultado-3"></script>
 </head>
 <body>
 <header><div class="ornament"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M40 43C26 31 25 18 40 4c15 14 14 27 0 39ZM39 44C17 43 8 30 5 19c15-2 29 8 34 25Zm2 0c22-1 31-14 34-25-15-2-29 8-34 25Z" fill="none" stroke="#ae771e" stroke-width="2.5"/></svg></div><h1>RIFA DA BELEZA</h1><p>GRANDE SORTEIO — BOA SORTE!</p></header>
@@ -49,6 +54,17 @@ dialog{max-width:none;max-height:none;width:100%;height:100%;margin:0;padding:16
 <section class="board" aria-labelledby="board-title"><div class="boardhead"><h2 id="board-title">Painel de números</h2><span id="status" role="status">Aguardando o sorteio</span></div><div id="grid" class="grid"></div></section>
 </main>
 <footer>RIFA DA BELEZA · 50 NÚMEROS</footer>
-<dialog id="result" aria-labelledby="result-title" aria-describedby="winner"><canvas id="confetti" aria-hidden="true"></canvas><div class="reveal"><h2 id="result-title">🏆 TEMOS UM VENCEDOR!</h2><p id="result-label">NÚMERO VENCEDOR</p><strong id="winner" class="winner"></strong><button id="close" class="ghost" autofocus>FECHAR</button></div></dialog>
+<dialog id="result" aria-labelledby="result-title" aria-describedby="result-label winner winner-name-label winner-name">
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="reveal">
+    <h2 id="result-title">🏆 TEMOS UM GANHADOR!</h2>
+    <p id="result-label">NÚMERO SORTEADO</p>
+    <strong id="winner" class="winner"></strong>
+    <p id="winner-name-label">GANHADOR(A)</p>
+    <strong id="winner-name" class="winner-name"></strong>
+    <p class="congratulations">🎉 PARABÉNS!</p>
+    <button id="close" class="ghost" autofocus>FECHAR</button>
+  </div>
+</dialog>
 </body>
 </html>

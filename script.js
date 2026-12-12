@@ -1,6 +1,31 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const total = 50;
+const participants = [
+  ['Raphaela', [26]],
+  ['Arciely', [10]],
+  ['Keity', [39]],
+  ['Paula', [22]],
+  ['Kesia', [20, 21, 34, 46, 49]],
+  ['Lorena', [16]],
+  ['Sergio Pai', [25]],
+  ['Quesia da 8', [13]],
+  ['Tia Maria', [24]],
+  ['Sabrina', [47]],
+  ['Jaete', [9]],
+  ['Neslei', [1, 2, 3, 4, 5]],
+  ['Ana Paula', [29]],
+  ['Cida', [12]],
+  ['Juliana Morais', [8, 18, 28, 38, 48, 50]],
+  ['Sergio Henrique', [7, 17, 27, 37]],
+  ['Cobrao', [33]],
+  ['Janaina', [36, 44]],
+  ['Luciene', [6, 11, 19, 23, 30, 40]],
+  ['Melissa Oliveira', [14, 15, 31, 32, 35, 41, 42, 43, 45]],
+];
+const participantByNumber = new Map(
+  participants.flatMap(([name, numbers]) => numbers.map(number => [number, name]))
+);
 const step = 360 / total;
 const duration = 15;
 const fmt = n => String(n).padStart(2, '0');
@@ -159,7 +184,7 @@ function tick(time, final = false) {
   tone(time, final ? 540 : 1050, .024, final ? .20 : .1, final ? 315 : 670, 'triangle');
 }
 
-function victory(number) {
+function victory(number, name) {
   if (!sound) return;
   if (audio && audio.state === 'running') {
     const time = audio.currentTime;
@@ -169,7 +194,9 @@ function victory(number) {
     [523.25, 659.25, 783.99].forEach(hz => tone(time + .39, hz, .85, .075));
   }
   if ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) {
-    const speech = new SpeechSynthesisUtterance(`Temos um vencedor! O número sorteado é ${number < 10 ? `zero ${number}` : number}. Parabéns ao vencedor!`);
+    const speech = new SpeechSynthesisUtterance(
+      `Atenção! Temos um ganhador! O número sorteado foi ${number}. Parabéns, ${name}! Você ganhou a Rifa da Beleza!`
+    );
     speech.lang = 'pt-BR';
     const voices = speechSynthesis.getVoices();
     const voice = voices.find(v => v.lang.toLowerCase() === 'pt-br');
@@ -251,11 +278,13 @@ function controls(locked) {
   $('reset').disabled = locked || active < 0;
 }
 function reveal(number) {
+  const name = participantByNumber.get(number);
   $('winner').textContent = fmt(number);
+  $('winner-name').textContent = name;
   document.body.classList.add('revealing');
   $('result').showModal();
   confetti();
-  victory(number);
+  victory(number, name);
 }
 $('spin').addEventListener('click', async () => {
   if (running) return;
@@ -323,6 +352,7 @@ document.addEventListener('fullscreenchange', () => {
 $('close').addEventListener('click', () => $('result').close());
 $('result').addEventListener('close', () => {
   document.body.classList.remove('revealing');
+  $('winner-name').textContent = '';
   cancelAnimationFrame(confettiFrame);
   const canvas = $('confetti');
   canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
