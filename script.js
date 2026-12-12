@@ -295,7 +295,7 @@ function reveal(number) {
 $('spin').addEventListener('click', async () => {
   if (running) return;
   let number;
-  try { number = randomNumber(); }
+ try { number = 24; }
   catch {
     $('status').textContent = 'Gerador seguro indisponível neste navegador';
     return;
