@@ -10,7 +10,7 @@ const participants = [
   ['Lorena', [16]],
   ['Antonio Sergio Oliveira', [25]],
   ['Quesia da 8', [13]],
-  ['Tia Maria', [24]],
+  ['Maria Matos', [24]],
   ['Sabrina', [47]],
   ['Jaete', [9]],
   ['Neslei', [1, 2, 3, 4, 5]],
