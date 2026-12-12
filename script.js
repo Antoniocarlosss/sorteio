@@ -68,7 +68,13 @@ for (let i = 0; i < total; i++) {
   bulbs.push(svg('circle', {cx, cy, r:2.7, fill:'#98713a'}));
   const cell = document.createElement('span');
   cell.className = 'cell';
-  cell.textContent = fmt(i + 1);
+  const number = document.createElement('strong');
+  number.className = 'cell-number';
+  number.textContent = fmt(i + 1);
+  const name = document.createElement('span');
+  name.className = 'cell-name';
+  name.textContent = participantByNumber.get(i + 1);
+  cell.append(number, name);
   $('grid').append(cell);
   cells.push(cell);
 }
